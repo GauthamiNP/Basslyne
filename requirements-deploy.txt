@@ -1,0 +1,7 @@
+# Exact versions for the hosted site. scikit-learn must match the version that saved the models,
+# so after retraining, set it to the "sklearn" value in models/report.json.
+fastapi==0.169.1
+uvicorn==0.58.0
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0

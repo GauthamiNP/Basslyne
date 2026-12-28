@@ -1,0 +1,13 @@
+# Hosting on Render: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: basslyne
+    runtime: python
+    plan: free
+    # The second command stops the deploy if the saved models don't match the installed scikit-learn.
+    buildCommand: pip install -r requirements-deploy.txt && python -m app.train --check
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: OMP_NUM_THREADS # the free plan has a fraction of one CPU
+        value: "1"
