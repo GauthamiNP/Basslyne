@@ -27,6 +27,12 @@ The first run sets up a private environment in `.venv` and takes a few minutes. 
 
 If your scikit-learn version differs from the one that saved the models, Basslyne retrains them once, on its own.
 
+## Put it online
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/GauthamiNP/Basslyne)
+
+`render.yaml` describes the site for [Render](https://render.com/docs/free), and its free plan is enough. On that plan the site sleeps after 15 minutes without visitors, and the next visit takes a minute or two to wake it.
+
 ## Pages
 
 | Page | What you can do |

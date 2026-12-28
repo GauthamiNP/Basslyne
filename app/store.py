@@ -58,7 +58,7 @@ class Store:
         }
 
     def search(self, query: str, limit: int) -> list[dict]:
-        words = fold(query).split()
+        words = list(dict.fromkeys(fold(query).split()))[:10]
         if not words:
             return []
         match = np.ones(len(self.songs), dtype=bool)
@@ -168,7 +168,7 @@ class Store:
             "highest": [{"genre": g, "z": float(v)} for g, v in ranked.tail(6)[::-1].items()],
         }
 
-    @lru_cache
+    @lru_cache(maxsize=2)  # each answer is large, so keep only a couple
     def map_points(self, count: int) -> dict:
         part = self.songs.sample(min(count, len(self.songs)), random_state=0)
         return {

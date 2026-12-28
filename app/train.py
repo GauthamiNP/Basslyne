@@ -1,12 +1,14 @@
 """Train the models and save everything the API serves.
 
     python -m app.train
+    python -m app.train --check   # only check that the saved models fit this scikit-learn
 
 Takes a minute or two. Every score comes from cross-validation in which the training songs share
 no credited artist, featured ones included, with the songs the model is judged on.
 """
 
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -215,4 +217,6 @@ def is_current(out: Path = MODEL_DIR) -> bool:
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv[1:]:
+        sys.exit(None if is_current() else "The saved models don't match this scikit-learn. Run: python -m app.train")
     train()
