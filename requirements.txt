@@ -1,0 +1,6 @@
+# What the website needs. The notebook has its own list: requirements-notebook.txt
+fastapi>=0.110
+uvicorn>=0.29
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.5
